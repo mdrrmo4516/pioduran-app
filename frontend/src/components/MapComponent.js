@@ -1,11 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { MapContainer, TileLayer, useMap } from 'react-leaflet';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { MapContainer, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet-draw';
 import 'leaflet-measure';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet-draw/dist/leaflet.draw.css';
 import 'leaflet-measure/dist/leaflet-measure.css';
+import CachedTileLayer from './CachedTileLayer';
+import MapCacheControl from './MapCacheControl';
 
 // Fix for Leaflet's default icon issue with Webpack
 import icon from 'leaflet/dist/images/marker-icon.png';
