@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
-import Breadcrumb from './Breadcrumb';
+
 import NotificationCenter from './NotificationCenter';
 import StatusIndicator from './StatusIndicator';
 
@@ -161,7 +161,7 @@ const Header = () => {
 
               {/* Modern Action Buttons */}
               <div className="flex items-center gap-3">
-                <StatusIndicator />
+
                 
                 {/* Ultra-Modern Dark Mode Toggle */}
                 <button
@@ -197,16 +197,15 @@ const Header = () => {
                 </button>
 
                 {/* Notification Center */}
-                <NotificationCenter />
+                
               </div>
             </div>
 
             {/* Bottom Row: Breadcrumbs with modern styling */}
             <div className="relative flex items-center gap-4">
               {/* Decorative line */}
-              <div className="w-16 h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent" />
-              
-              <Breadcrumb />
+              <NotificationCenter />
+                <StatusIndicator />
             </div>
           </div>
         </div>
