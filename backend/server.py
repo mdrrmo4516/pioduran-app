@@ -50,15 +50,15 @@ active_connections: Dict[str, List[WebSocket]] = {
     'contact': []
 }
 
-# User presence tracking
-user_presence: Dict[str, Dict[str, UserPresence]] = {
+# User presence tracking (initialized after class definitions)
+user_presence: Dict[str, Dict[str, Any]] = {
     'supply': {},
     'event': {},
     'contact': {}
 }
 
-# Operation history for conflict resolution
-operation_history: Dict[str, List[CollaborativeOperation]] = {
+# Operation history for conflict resolution (initialized after class definitions)
+operation_history: Dict[str, List[Any]] = {
     'supply': [],
     'event': [],
     'contact': []
