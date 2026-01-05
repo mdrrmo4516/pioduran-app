@@ -95,10 +95,26 @@ const MapComponent = ({ mapType, center, zoom, fullWidth = false }) => {
   const [measureControl, setMeasureControl] = useState(null);
   const [activeTool, setActiveTool] = useState(null);
   const [drawnItems, setDrawnItems] = useState([]);
+  const [cacheStats, setCacheStats] = useState({ hits: 0, misses: 0 });
 
   const setMapRef = (map) => {
     mapRef.current = map;
   };
+
+  // Cache event handlers
+  const handleCacheHit = useCallback(() => {
+    setCacheStats(prev => ({ ...prev, hits: prev.hits + 1 }));
+    if (window.updateMapCacheStats) {
+      window.updateMapCacheStats('hits');
+    }
+  }, []);
+
+  const handleCacheMiss = useCallback(() => {
+    setCacheStats(prev => ({ ...prev, misses: prev.misses + 1 }));
+    if (window.updateMapCacheStats) {
+      window.updateMapCacheStats('misses');
+    }
+  }, []);
 
   // Handle map type changes
   useEffect(() => {
